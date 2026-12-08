@@ -12,7 +12,7 @@
 	</parent>
 	<groupId>com.hotel</groupId>
 	<artifactId>vlu-hotel-hub-backend</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>VLU HOTEL HUB - Backend</name>
 	<description>VLU Hotel Hub - Hotel booking marketplace backend</description>
 	<url/>
