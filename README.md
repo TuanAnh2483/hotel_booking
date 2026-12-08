@@ -13,7 +13,7 @@ A full-stack hotel booking marketplace connecting travelers, accommodation partn
 
 [Architecture & diagrams](docs/system-architecture.md) · [Engineering decisions & verification](docs/engineering-notes.md) · [AI internals](docs/ai-architecture.md) · [API smoke tests](backend/docs/postman/README.md)
 
-**Release status:** Version 1.0.0 metadata is prepared for the first project milestone. Publication is pending release checks; see [release checklist](docs/RELEASE_CHECKLIST.md) and [release notes](RELEASE_NOTES_v1.0.0.md).
+**Release status:** Version 1.0.0 metadata is prepared for the first project milestone. Backend CI passed on `a91c244` (193 tests reported, 191 passed, 2 skipped). Publication is pending remaining release checks; see [release checklist](docs/RELEASE_CHECKLIST.md) and [release notes](RELEASE_NOTES_v1.0.0.md).
 
 ## Product capabilities
 

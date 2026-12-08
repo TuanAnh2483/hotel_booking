@@ -12,8 +12,9 @@
 
 ## Verification before publication
 
-- [ ] Resolve integration-test setup foreign-key errors in the [observed failing CI run](https://github.com/TuanAnh2483/hotel_booking/actions/runs/48129951186).
-- [ ] Run backend Maven verification with Docker available.
+- [x] Resolve integration-test setup foreign-key errors in the [observed failing CI run](https://github.com/TuanAnh2483/hotel_booking/actions/runs/48129951186).
+- [x] Default backend CI build and test (Docker-backed PostgreSQL integration tests included): [backend CI run](https://github.com/TuanAnh2483/hotel_booking/actions/runs/48139836404) on `a91c244` — 191 passed, 2 skipped.
+- [ ] Run full backend Maven verification on the final release candidate with Docker available.
 - [ ] Include concurrency-tagged tests explicitly.
 - [ ] Run frontend lint, build and Playwright scenarios.
 - [ ] Complete a live-backend smoke test with dedicated non-production accounts.

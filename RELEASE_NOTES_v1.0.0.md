@@ -21,7 +21,9 @@ This first release consolidates the existing project capabilities into a version
 
 The source revision immediately before release preparation was [35553af](https://github.com/TuanAnh2483/hotel_booking/commit/35553af3707044c2f5b3b4deae29b58a5bc83f06). Its [backend CI run](https://github.com/TuanAnh2483/hotel_booking/actions/runs/48129951186) reported 193 tests, 0 assertion failures, 14 errors and 2 skipped tests (177 passed by subtraction). The errors occurred in setup for AuthFlowIntegrationTest and HotelDetailIntegrationTest, involving H2 foreign-key constraints. This is evidence of a test setup problem, not proof that the application itself is defect-free.
 
-No new test or benchmark run was executed as part of preparing these release files. Do not claim a green build, successful live settlement, or production readiness until independently verified. See the [release checklist](docs/RELEASE_CHECKLIST.md).
+Following the H2 test-isolation fix ([PR #5](https://github.com/TuanAnh2483/hotel_booking/pull/5)), the [backend CI run](https://github.com/TuanAnh2483/hotel_booking/actions/runs/48139836404) for commit `a91c244` completed successfully: 193 tests reported, 191 passed, 0 failures, 0 errors and 2 skipped. The default suite still excludes concurrency-tagged tests; this does not establish frontend or live-provider acceptance.
+
+No new benchmark or live settlement verification was executed as part of preparing these release files. Do not claim full release acceptance or production readiness. See the [release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Upgrade and installation
 
