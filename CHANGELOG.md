@@ -25,7 +25,7 @@ First planned project release. See [release notes](RELEASE_NOTES_v1.0.0.md) and 
 
 ### Known limitations
 
-- Release validation is incomplete; the reviewed main CI run failed during integration-test setup.
+- Backend CI passed after fixing integration-test isolation (193 reported, 191 passed, 2 skipped); remaining release validation is incomplete.
 - Live payment/refund settlement and production readiness are not established by the source review.
 - Historical performance results require a reproducible rerun; the sample error-rate totals disagree.
 - Frontend Playwright tests mock API responses; the default Maven suite excludes the concurrency tag.
