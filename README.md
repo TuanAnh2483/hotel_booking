@@ -1,5 +1,8 @@
 # VLU Hotel Hub
 
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md)
+[![Releases](https://img.shields.io/github/v/release/TuanAnh2483/hotel_booking?display_name=tag&sort=semver)](https://github.com/TuanAnh2483/hotel_booking/releases)
+
 [![Backend CI](https://github.com/TuanAnh2483/hotel_booking/actions/workflows/ci.yml/badge.svg)](https://github.com/TuanAnh2483/hotel_booking/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-17-007396)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.2-6DB33F)
@@ -9,6 +12,8 @@
 A full-stack hotel booking marketplace connecting travelers, accommodation partners, and platform administrators. It combines date-based availability, transactional reservations, bank-transfer payment reconciliation, property operations, and AI-assisted pricing and customer support.
 
 [Architecture & diagrams](docs/system-architecture.md) · [Engineering decisions & verification](docs/engineering-notes.md) · [AI internals](docs/ai-architecture.md) · [API smoke tests](backend/docs/postman/README.md)
+
+**Release status:** Version 1.0.0 metadata is prepared for the first project milestone. Publication is pending release checks; see [release checklist](docs/RELEASE_CHECKLIST.md) and [release notes](RELEASE_NOTES_v1.0.0.md).
 
 ## Product capabilities
 
