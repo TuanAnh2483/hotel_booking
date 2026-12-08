@@ -6,6 +6,7 @@ import com.hotel.hotel_backend.repository.EmailVerificationTokenRepository;
 import com.hotel.hotel_backend.repository.PartnerApplicationRepository;
 import com.hotel.hotel_backend.repository.PasswordResetTokenRepository;
 import com.hotel.hotel_backend.repository.UserRepository;
+import com.hotel.hotel_backend.repository.RefreshTokenRepository;
 import com.hotel.hotel_backend.security.JwtService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -26,7 +28,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+// Use a class-specific H2 database so fixtures from other integration tests cannot leak in.
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:auth_flow_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE")
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class AuthFlowIntegrationTest {
@@ -50,6 +54,9 @@ class AuthFlowIntegrationTest {
     private EmailVerificationTokenRepository emailVerificationTokenRepository;
 
     @Autowired
+    private RefreshTokenRepository refreshTokenRepository;
+
+    @Autowired
     private JwtService jwtService;
 
     @BeforeEach
@@ -57,6 +64,8 @@ class AuthFlowIntegrationTest {
         partnerApplicationRepository.deleteAll();
         passwordResetTokenRepository.deleteAll();
         emailVerificationTokenRepository.deleteAll();
+        // Refresh tokens also reference users; delete dependents before their parent.
+        refreshTokenRepository.deleteAll();
         userRepository.deleteAll();
     }
 
